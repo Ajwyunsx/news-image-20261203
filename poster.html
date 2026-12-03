@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in Brief — Thursday 3 December 2026</title>
+<!--
+  Composition reference: the front page of the Financial Times and The Economist —
+  single lead, hard rule under the masthead, two-column serif grid with hairline
+  row rules, one red accent, nothing decorative that does not carry information.
+  Pictograms follow Otto Neurath's Isotype logic: one colour, flat, silhouette-first,
+  readable at thumbnail size. Every story is dated 3 December 2026 (see RESEARCH.md).
+-->
+<style>
+  @page { size: 1024px 1024px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --paper: #f3eee3;
+    --ink:   #17130e;
+    --red:   #b31b1b;
+    --muted: #57503f;
+    --hair:  #b9ae99;
+  }
+
+  html, body {
+    width: 1024px; height: 1024px;
+    background: var(--paper); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .page {
+    width: 1024px; height: 1024px;
+    padding: 28px 42px 20px 42px;
+    display: flex; flex-direction: column;
+    font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
+  }
+
+  .kicker {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.19em;
+    text-transform: uppercase; color: var(--red);
+  }
+
+  /* ---------------- masthead ---------------- */
+  .topline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  }
+  .topline .r { color: var(--muted); letter-spacing: 0.16em; }
+
+  .weekday {
+    margin-top: 12px;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.58em; text-transform: uppercase; color: var(--red);
+  }
+  .dateline {
+    font-size: 74px; font-weight: 700; line-height: 0.97;
+    letter-spacing: -0.015em; margin-top: 1px;
+  }
+  .dateline .num { letter-spacing: -0.035em; }
+
+  .rule-red { height: 4px; background: var(--red); margin-top: 11px; }
+
+  .strapline {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 6px;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 11px; letter-spacing: 0.05em; color: var(--muted);
+  }
+  .strapline em { font-family: "DejaVu Serif", serif; font-size: 12.5px; color: var(--ink); }
+
+  .hair { height: 1px; background: var(--hair); }
+
+  /* ---------------- lead ---------------- */
+  .lead { display: flex; gap: 24px; padding: 12px 0 15px; }
+  .lead-main { flex: 1; }
+  .lead-side {
+    width: 244px; flex: 0 0 244px;
+    border-left: 1px solid var(--hair); padding-left: 22px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .lead h1 {
+    font-size: 44px; line-height: 1.04; font-weight: 700;
+    letter-spacing: -0.009em; margin-top: 6px;
+  }
+  .lead .dek {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 13.8px; line-height: 1.46; color: var(--muted);
+    margin-top: 10px; max-width: 545px;
+  }
+  .lead .dek b { color: var(--ink); font-weight: 700; }
+
+  .lead-art { color: var(--ink); }
+  .lead-art svg { display: block; width: 86%; height: auto; margin: 0 auto; }
+  .lead-cap {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 8.6px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-top: 8px; line-height: 1.45;
+  }
+
+  /* ---------------- grid ---------------- */
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    column-gap: 36px;
+    border-top: 1px solid var(--ink);
+  }
+  .item {
+    display: flex; gap: 14px;
+    border-bottom: 1px solid var(--hair);
+    padding: 12px 0 10px;
+  }
+  .item:nth-last-child(-n+2) { border-bottom: none; }
+
+  .item .glyph { width: 40px; flex: 0 0 40px; color: var(--ink); padding-top: 3px; }
+  .item .glyph svg { display: block; width: 40px; height: 40px; }
+  .item .txt { flex: 1; }
+  .item h2 {
+    font-size: 24px; line-height: 1.1; font-weight: 700;
+    letter-spacing: -0.005em; margin-top: 4px;
+  }
+  .item p {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 12.7px; line-height: 1.42; color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* ---------------- ticker ---------------- */
+  .ticker { border-top: 3px solid var(--ink); padding-top: 9px; display: flex; gap: 14px; }
+  .ticker .tag {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.19em;
+    text-transform: uppercase; color: var(--red);
+    white-space: nowrap; padding-top: 3px; width: 86px; flex: 0 0 86px;
+  }
+  .ticker .rows { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .ticker .row {
+    font-size: 12.8px; line-height: 1.4; color: var(--ink);
+  }
+  .ticker .row b {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-right: 6px;
+  }
+
+  .foot {
+    margin-top: 9px; display: flex; justify-content: space-between;
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 8.4px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topline">
+    <span>The World in Brief</span>
+    <span class="r">Nine stories &middot; five regions</span>
+  </div>
+
+  <div class="weekday">Thursday</div>
+  <div class="dateline"><span class="num">3</span> December 2026</div>
+
+  <div class="rule-red"></div>
+  <div class="strapline">
+    <em>One day, one page: what happened on Thursday, 3 December 2026</em>
+    <span>Late edition &middot; London</span>
+  </div>
+
+  <div class="hair" style="margin-top:8px"></div>
+
+  <!-- lead -->
+  <div class="lead">
+    <div class="lead-main">
+      <div class="kicker">Europe &middot; Ukraine</div>
+      <h1>Drones over the heart of Kyiv, a third day running</h1>
+      <div class="dek">Russian strikes damaged the <b>German embassy</b> and the <b>National Opera</b>, where an
+        orchestra member was killed. At least nine people died in the capital, and Berlin summoned
+        Moscow&rsquo;s ambassador in protest.</div>
+    </div>
+    <div class="lead-side">
+      <div class="lead-art">
+        <!-- quadcopter, true top view: four rotors, square frame, one silhouette -->
+        <svg viewBox="0 0 200 152" fill="none" stroke="#17130e">
+          <!-- rotor discs -->
+          <g fill="#17130e" stroke="none">
+            <circle cx="46" cy="38" r="17"/><circle cx="154" cy="38" r="17"/>
+            <circle cx="46" cy="114" r="17"/><circle cx="154" cy="114" r="17"/>
+          </g>
+          <g fill="none" stroke="#f3eee3" stroke-width="2" opacity="0.85">
+            <circle cx="46" cy="38" r="10"/><circle cx="154" cy="38" r="10"/>
+            <circle cx="46" cy="114" r="10"/><circle cx="154" cy="114" r="10"/>
+          </g>
+          <!-- frame arms -->
+          <g stroke="#17130e" stroke-width="7" stroke-linecap="round">
+            <path d="M60 50 90 68M140 50 110 68M60 102 90 84M140 102 110 84"/>
+          </g>
+          <!-- body -->
+          <rect x="78" y="56" width="44" height="36" rx="13" fill="#17130e"/>
+          <rect x="93" y="68" width="14" height="10" rx="3" fill="#f3eee3"/>
+          <!-- gimbal -->
+          <g fill="#17130e" stroke="none">
+            <rect x="96" y="92" width="8" height="6"/>
+            <path d="M100 98 92 112h16z"/>
+            <circle cx="100" cy="114" r="4.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lead-cap">Third day of daytime raids on the capital</div>
+    </div>
+  </div>
+
+  <!-- six -->
+  <div class="grid">
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- tower, crown broken, wreckage falling to the right -->
+        <path d="M9 8h13v29H9z" fill="currentColor" stroke="none"/>
+        <g stroke="#f3eee3" stroke-width="2.8"><path d="M11 15h9M11 21h9M11 27h9M11 33h9"/></g>
+        <path d="M9 8l6-4 4 3 5-2-2 5z" fill="currentColor" stroke="none"/>
+        <path d="M4 37h30" stroke-width="2.4"/>
+        <g fill="currentColor" stroke="none">
+          <rect x="27" y="9" width="5" height="5" transform="rotate(22 29.5 11.5)"/>
+          <rect x="32" y="18" width="4" height="4" transform="rotate(-18 34 20)"/>
+          <rect x="26" y="24" width="3" height="3" transform="rotate(34 27.5 25.5)"/>
+        </g>
+</svg></div>
+      <div class="txt">
+        <div class="kicker">Middle East</div>
+        <h2>Houthi missile debris hits a Riyadh tower</h2>
+        <p>Saudi air defences destroyed a cruise missile aimed at the capital. Falling wreckage wounded four
+          &mdash; two Saudis, two Egyptians &mdash; in the Al-Olaya district.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 4h16l6 6v26H9z"/><path d="M25 4v6h6"/>
+        <path d="M13 21h12M13 26h12"/>
+        <path d="M12.6 32.6c2.6-3.6 4.8.6 6.8-1.8s2.6 1.8 5.4-1.4" stroke-width="2"/>
+      </svg></div>
+      <div class="txt">
+        <div class="kicker">United States</div>
+        <h2>Trump signs a sweeping permits overhaul</h2>
+        <p>The BAAJA law fast-tracks power plants, transmission lines and data centres, and makes data centres
+          pay for their own grid connections. The White House claims $1.5trn unlocked.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="22" height="22" rx="2"/>
+        <rect x="15" y="15" width="10" height="10" rx="1"/>
+        <path d="M14 9V3M20 9V3M26 9V3M14 37v-6M20 37v-6M26 37v-6"/>
+        <path d="M9 14H3M9 20H3M9 26H3M37 14h-6M37 20h-6M37 26h-6"/>
+      </svg></div>
+      <div class="txt">
+        <div class="kicker">Technology</div>
+        <h2>Nvidia&rsquo;s chief faces the Senate, in public</h2>
+        <p>Jensen Huang defended US export controls, two days after Republicans called his eleven-hour
+          closed-door testimony evasive and doubted his credibility.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="currentColor" stroke="none">
+        <!-- four-engined bomber, plan view, nose up -->
+        <path d="M20 1.5 22.6 2.2 23.2 12.6 37.6 24.4 37.6 29 23.2 25.6 23.2 32 27.8 35.6 27.8 38.5 20 36.6 12.2 38.5 12.2 35.6 16.8 32 16.8 25.6 2.4 29 2.4 24.4 16.8 12.6 17.4 2.2Z"/>
+        <rect x="6.6" y="24.2" width="4.2" height="7.4" rx="1.4"/>
+        <rect x="29.2" y="24.2" width="4.2" height="7.4" rx="1.4"/>
+      </svg></div>
+      <div class="txt">
+        <div class="kicker">Asia</div>
+        <h2>A Chinese bomber flies within 150&nbsp;km of Japan</h2>
+        <p>Tokyo scrambled fighters as an H-6 and two Y-9 spy planes crossed the East China Sea. Beijing called
+          the patrol an answer to Japanese &ldquo;provocations&rdquo;; Tokyo rejected the charge.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+          stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- one party leaves the room -->
+        <path d="M4 6h20v20H4z" stroke-dasharray="3 3"/>
+        <path d="M4 20h26" stroke-width="2.4"/>
+        <path d="M25 15.6 31.4 20 25 24.4z" fill="currentColor" stroke="none"/>
+</svg></div>
+      <div class="txt">
+        <div class="kicker">Africa</div>
+        <h2>Sudan welcomes the UAE&rsquo;s walkout from talks</h2>
+        <p>Abu Dhabi left the four-nation &ldquo;Quad&rdquo; mediating Sudan&rsquo;s war, having failed to win backing for
+          its ceasefire plan. Khartoum, which accuses the UAE of arming the RSF, welcomed the move.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 26.5h31l-3.6 8.4H8.1z"/>
+        <path d="M10.5 26.5v-5.4h6.2v5.4M19 26.5v-5.4h6.2v5.4M27.5 26.5v-5.4h5.8v5.4"/>
+        <path d="M13.6 21.1v-4.2h4.4v4.2M22.1 21.1v-4.2h4.4v4.2"/>
+        <path d="M2.5 37.6h6.2M12 37.6h5M21 37.6h7.6M32 37.6h5.4" stroke-width="2"/>
+      </svg></div>
+      <div class="txt">
+        <div class="kicker">Americas</div>
+        <h2>Mercosur meets, and Brazil stands alone</h2>
+        <p>At the Montevideo summit Lula pressed for joint trade negotiations, while Argentina and Uruguay pursue
+          deals of their own &mdash; and Bras&iacute;lia has pulled its ambassador from Buenos Aires.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ticker -->
+  <div class="ticker">
+    <div class="tag">Also today</div>
+    <div class="rows">
+      <div class="row"><b>Geneva</b>The WMO calls this the strongest El Ni&ntilde;o since 1950, with the Pacific
+        3.6&nbsp;&deg;C above normal and heat, drought and floods to follow into 2027.</div>
+      <div class="row"><b>Pasadena</b>NASA&rsquo;s Europa Clipper passes 3,200&nbsp;km above Earth at 20:14 UTC,
+        stealing speed for a Jupiter arrival in April 2030.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Reported on the day &middot; Reuters &middot; AP &middot; AFP &middot; DW &middot; Al&nbsp;Jazeera &middot; Arab&nbsp;News &middot; WMO</span>
+    <span>Page 1 of 1</span>
+  </div>
+
+</div>
+</body>
+</html>
